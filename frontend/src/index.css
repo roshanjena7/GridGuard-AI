@@ -1,0 +1,80 @@
+
+@import "tailwindcss";
+
+/* Global reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  display: block;
+  font-family: Inter, Arial, sans-serif;
+  background: #080d18;
+  color: #e5e7eb;
+}
+
+/* React root */
+#root {
+  width: 100%;
+  min-height: 100vh;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+/* Buttons */
+button {
+  cursor: pointer;
+}
+
+/* Desktop dashboard layout */
+@media (min-width: 1024px) {
+  aside {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 256px;
+    height: 100vh;
+    z-index: 20;
+  }
+
+  main {
+    margin-left: 256px !important;
+    width: calc(100% - 256px) !important;
+    min-width: 0;
+  }
+}
+
+/* Prevent dashboard content overflow */
+main section,
+main .grid {
+  min-width: 0;
+}
+
+main img,
+main svg {
+  max-width: 100%;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Responsive mobile layout */
+@media (max-width: 1023px) {
+  main {
+    width: 100%;
+    margin-left: 0;
+  }
+}
